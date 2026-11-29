@@ -1,7 +1,7 @@
 import pygame
 
 class Window:
-    '''Rendering objects'''
+    """Rendering objects"""
     #RGB color coding
     BACKGROUND_COLOR = (255,255,255)
     WINDOW_WIDTH = 700
@@ -16,7 +16,7 @@ class Window:
         return self.__screen
 
     def start(self) -> None:
-        '''Start the screen'''
+        """Start the screen"""
 
         #Display caption
         pygame.display.set_caption(self.WINDOW_CAPTION)
@@ -28,11 +28,11 @@ class Window:
         pygame.display.flip()
 
     def update(self) -> None:
-        '''Push out the next frame'''
+        """Push out the next frame"""
         pygame.display.flip()
 
     def clear(self) -> None:
-        '''Clear the screen'''
+        """Clear the screen"""
         self.__screen.fill(self.BACKGROUND_COLOR)
 
 
