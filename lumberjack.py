@@ -3,22 +3,24 @@ import pygame
 import math
 class Lumberjack:
     MIN_DISTANCE = 20
-    MAX_TREES = 150
+    MAX_TREES = 400
     def __init__(self) -> None:
-        self.__trees = []
-
-    def _poisson(self, cord_x: int | float, cord_y: int | float) -> bool:
+        self.__too_close_counter = 0
+        self.__trees=[]
+    def _poisson(self, cord_x: int | float, cord_y: int | float, trees: list[Tree]) -> bool:
         """Check if trees are a minimum distance away from each other"""
-        for i in self.__trees:
+        for i in trees:
             if math.sqrt((i.cord_x - cord_x) ** 2 + (i.cord_y - cord_y) ** 2) < self.MIN_DISTANCE:
                 return False
         return True
 
-    def place_tree(self, cord_x: int | float, cord_y: int | float) -> Tree | None:
+    def place_tree(self, cord_x: int | float, cord_y: int | float, trees: list[Tree]) -> Tree | None:
         """Create a new tree"""
         if len(self.__trees) >= self.MAX_TREES:
             return None
-        if not self._poisson(cord_x, cord_y):
+        if not self._poisson(cord_x, cord_y, trees):
+            self.__too_close_counter += 1
+            print(f"{self.__too_close_counter} too close")
             return None
         placed_tree = Tree(cord_x, cord_y)
         self.__trees.append(placed_tree)

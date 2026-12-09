@@ -6,7 +6,6 @@ class Tree:
         self.__cord_y = cord_y
 
     TREE_COLOR = (71, 179, 87)
-    #Green
     TREE_HEIGHT = 30
     TREE_WIDTH = 20
     #Triangle vertices: [(x1, y1), (x2, y2), (x3, y3)]
